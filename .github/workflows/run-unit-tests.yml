@@ -1,9 +1,7 @@
 name: Run Unit Tests
 
 on:
-  push:
-    branches-ignore:
-      - 'main'
+  pull_request:
 
 concurrency:
   group: ${{ github.ref }}
@@ -14,8 +12,9 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [22, 24]
 
     name: Node ${{ matrix.node }} Tests
     steps:
