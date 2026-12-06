@@ -1,9 +1,7 @@
 name: Run Unit Tests
 
 on:
-  push:
-    branches-ignore:
-      - 'main'
+  pull_request:
 
 concurrency:
   group: ${{ github.ref }}
