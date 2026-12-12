@@ -1,4 +1,4 @@
-name: Run Unit Tests
+name: Run Checks
 
 on:
   pull_request:
@@ -8,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  checks:
     runs-on: ubuntu-latest
 
     strategy:
@@ -16,11 +16,12 @@ jobs:
       matrix:
         node: [22, 24]
 
-    name: Node ${{ matrix.node }} Tests
+    name: Node ${{ matrix.node }} Checks
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
+      - run: npm run build
       - run: npm test
