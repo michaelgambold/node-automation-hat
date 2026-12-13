@@ -110,7 +110,7 @@ describe('test lights', () => {
   it('should throw errors for invalid brightness levels', () => {
     const errorMsg = 'Invalid brightness, value must be between 0-255';
 
-    expect(() => service.setLedBrightness(-1)).toThrowError(errorMsg);
-    expect(() => service.setLedBrightness(256)).toThrowError(errorMsg);
+    expect(() => service.setLedBrightness(-1)).toThrow(errorMsg);
+    expect(() => service.setLedBrightness(256)).toThrow(errorMsg);
   });
 });
