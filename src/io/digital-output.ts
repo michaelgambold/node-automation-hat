@@ -11,17 +11,17 @@ export class DigitalOutputService {
     this.output1 = new DigitalOutput(
       Gpio.DigitalOutput1,
       lightService,
-      lightService.digitalOutput1
+      lightService.digitalOutput1,
     );
     this.output2 = new DigitalOutput(
       Gpio.DigitalOutput2,
       lightService,
-      lightService.digitalOutput2
+      lightService.digitalOutput2,
     );
     this.output3 = new DigitalOutput(
       Gpio.DigitalOutput3,
       lightService,
-      lightService.digitalOutput3
+      lightService.digitalOutput3,
     );
   }
 

@@ -16,19 +16,19 @@ export class RelayService {
       Gpio.Relay1,
       lightService,
       lightService.relay1NC,
-      lightService.relay1NO
+      lightService.relay1NO,
     );
     this.relay2 = new Relay(
       Gpio.Relay2,
       lightService,
       lightService.relay2NC,
-      lightService.relay2NO
+      lightService.relay2NO,
     );
     this.relay3 = new Relay(
       Gpio.Relay3,
       lightService,
       lightService.relay3NC,
-      lightService.relay3NO
+      lightService.relay3NO,
     );
   }
 
@@ -73,7 +73,7 @@ class Relay {
     gpio: Gpio,
     lightService: LightService,
     lightNC: Light,
-    lightNO: Light
+    lightNO: Light,
   ) {
     this.gpio = gpio;
     this.lightService = lightService;
